@@ -9,7 +9,14 @@ Judges the shape only. The surprise itself is judged by /enlightening-article.
 Part of https://github.com/SimonTheSalesBooster/enlightening-article (Apache 2.0), by Strategy Sprints."""
 import re, sys, statistics as st
 
+GIF = r'(?i)(?:!\[[^\]]*\]\(([^)\s]+)\)|<img[^>]+src=["\']([^"\']+)["\'][^>]*>)'
+
+def gifs(t):
+    return sum(1 for a, b in re.findall(GIF, t) if re.search(r'\.gif\b|giphy|tenor', a or b, re.I))
+
 def parse(t):
+    n_gif = gifs(t)
+    t = re.sub(GIF, '', t)                                            # images are not prose
     t = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', t)
     t = re.sub(r'(?s)^---\n.*?\n---\n', '', t)                       # frontmatter
     lines = t.split('\n')
@@ -20,7 +27,7 @@ def parse(t):
     sents = lambda p: [s for s in re.split(r'(?<=[.!?…])\s+(?=[A-Z0-9“"(*🐬🐯🌴])', p) if len(s.split()) > 0]
     pw = [len(p.split()) for p in paras]; ps = [len(sents(p)) for p in paras]
     sw = [len(s.split()) for p in paras for s in sents(p)]
-    return dict(words=len(t.split()), parts=len(parts), bullets=len(bullets), paras=len(paras), pw=pw, ps=ps, sw=sw, emdash=t.count('—'))
+    return dict(words=len(t.split()), parts=len(parts), bullets=len(bullets), paras=len(paras), pw=pw, ps=ps, sw=sw, emdash=t.count('—'), gifs=n_gif)
 
 def check(t, body_words_min=1500):
     m = parse(t); out = []; fails = []
@@ -32,6 +39,7 @@ def check(t, body_words_min=1500):
     run3 = any(all(w >= 30 for w in sw[i:i+4]) for i in range(len(sw) - 3))
     out.append(f"words {m['words']} · parts {m['parts']} · paragraphs {m['paras']} · sentences {len(sw)}")
     out.append(f"sentence median {med_s:g} (model 20) · spread {sd_s:.1f} (model ~9) · short {short:.0%} (model 9%) · long {long:.0%} (model 17%)")
+    out.append(f"GIFs {m['gifs']} (long articles: 1-2, at the turns, each with a caption)")
     out.append(f"paragraph median {med_p:g} words (model 60) · one-sentence paragraphs {one:.0%} (model 14%) · over 130 words: {len(over)}")
     def need(ok, msg):
         if not ok: fails.append(msg)
@@ -46,6 +54,8 @@ def check(t, body_words_min=1500):
     need(35 <= med_p <= 85, "paragraph median outside 35-85 words (model 60: 2-4 sentences)")
     need(not over, f"{len(over)} paragraph(s) over 130 words: split them")
     need(0.05 <= one <= 0.30, "one-sentence paragraphs: about 1 in 7, used for the turn")
+    if m['words'] >= body_words_min:
+        need(1 <= m['gifs'] <= 3, f"{m['gifs']} GIFs: a long article needs 1-2 GIFs that make the reader laugh, placed at the turns")
     need(m['emdash'] == 0, f"{m['emdash']} em dash(es): use '..', a colon, a semicolon or brackets")
     return not fails, out + (["FIX: " + f for f in fails] if fails else ["PASS"])
 
@@ -71,12 +81,15 @@ def good_article():
 def selftest():
     ok = True
     model = good_article()
+    plain = model
+    model = model.replace('\n\n## II', '\n\n![A dog falls off the sofa](https://media.tenor.com/x/dog.gif)\n\n## II', 1).replace('\n\n## IV', '\n\n<img src="https://media.giphy.com/y/laugh.gif" alt="laughing">\n\n## IV', 1)
     g, r = check(model); ok &= g; print("well-shaped:   ", "PASS" if g else "FAIL", r[-1])
     chop = "\n\n".join(["## I. One\n" if i == 0 else ("## II. Two\n" if i == 40 else "") + "Short line. Then another. You know it." for i in range(80)])
     g, r = check(chop + "\n\n" + "Word " * 1500); ok &= not g; print("DM-style chop: ", "blocked" if not g else "PASSED (bad)")
     wall = "## I. A\n\n" + " ".join(["This is a sentence that keeps going and going with many clauses and qualifications that never let the reader breathe at all here."] * 40) + "\n\n## II. B\n\n" + " ".join(["Another long sentence that does the same thing and keeps the same rhythm for a very long time indeed without any break."] * 40)
     g, r = check(wall); ok &= not g; print("wall of text:  ", "blocked" if not g else "PASSED (bad)")
     em = model.replace(' and ', ' — ', 3); g, r = check(em); ok &= not g; print("em dash:       ", "blocked" if not g else "PASSED (bad)")
+    g, r = check(plain); ok &= not g; print("no GIF:        ", "blocked" if not g else "PASSED (bad)")
     print("SELFTEST", "OK" if ok else "FAILED"); return ok
 
 if __name__ == "__main__":

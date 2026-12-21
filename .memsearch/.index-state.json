@@ -1,0 +1,16 @@
+{
+  "collection": "ms_enlightening_article_913f0eb0",
+  "failed_files": [],
+  "last_completed_at": "2026-12-21T09:19:14.627559Z",
+  "last_error": "AttributeError: 'tokenizers.Tokenizer' object has no attribute 'enable_padding'",
+  "last_failed_at": "2026-12-21T09:19:14.627559Z",
+  "last_started_at": "2026-12-21T09:19:14.437833Z",
+  "milvus_uri": "~/.memsearch/milvus.db",
+  "operation": "index",
+  "paths": [
+    "/Users/Simon/Developer/enlightening-article/.memsearch/memory"
+  ],
+  "schema_version": 1,
+  "status": "error",
+  "updated_at": "2026-12-21T09:19:14.627559Z"
+}

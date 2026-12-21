@@ -22,7 +22,7 @@ Free. No sign-up. Install below, then type `/enlightening-article`.
 | 4 | **Connect two worlds** | One bridge to a far-away domain that explains a mechanism ([/bisociation](https://github.com/SimonTheSalesBooster/bisociation)) |
 | 5 | **Make the familiar strange** | One ritual they no longer see, described as if for the first time ([/ostranenie](https://github.com/SimonTheSalesBooster/ostranenie)) |
 | 6 | **Flip the endings** | At the turns, a last few words that change what the sentence meant ([/paraprosdokian](https://github.com/SimonTheSalesBooster/paraprosdokian)) |
-| 7 | **Keep them guessing** | A twist map: what the reader expects next in each part, and what happens instead |
+| 7 | **Keep them guessing, and laughing** | A twist map: what the reader expects next in each part, and what happens instead. Plus 2-3 playful moments and 1-2 GIFs at the turns, because a long piece that's serious all the way through gets abandoned in the middle |
 
 Each move scores 0-2. 12-14 **ENLIGHTENING** · 9-11 **ONE MOVE AWAY** · 5-8 **INFORMATIVE BUT PREDICTABLE** · 0-4 **THEY'VE READ IT BEFORE**.
 

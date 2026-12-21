@@ -30,7 +30,7 @@ Write down, before anything else: who reads this (one person, their role, their 
 | 4 | **Connect two worlds** | One bridge to a far domain per part, that explains a mechanism | `/bisociation` |
 | 5 | **Make the familiar strange** | One ritual they no longer see, described without its name | `/ostranenie` |
 | 6 | **Flip the endings** | At the turns, an ending that changes the meaning of the start. Max one per part | `/paraprosdokian` |
-| 7 | **Keep them guessing** | A twist map: for each part, what the reader expects next, and what happens instead | |
+| 7 | **Keep them guessing, and laughing** | A twist map: for each part, what the reader expects next, and what happens instead. Laughs are twists too: 2-3 playful moments in a long piece (a dry line, a joke on ourselves, an absurd picture) and 1-2 GIFs at the turns. Scores 2 only with both twists and laughs | |
 
 Score each move 0-2 (0 missing, 1 present but weak or decorative, 2 lands and is true). 12-14 **ENLIGHTENING** · 9-11 **ONE MOVE AWAY** · 5-8 **INFORMATIVE BUT PREDICTABLE** · 0-4 **THEY'VE READ IT BEFORE**.
 
@@ -39,6 +39,14 @@ Score each move 0-2 (0 missing, 1 present but weak or decorative, 2 lands and is
 The point of all this surprise is relief. People carry the same mess: doubt, half-formed hunches, feelings they can't explain to their team. An enlightening article takes that mess and gives it order, so the reader can understand it and pass it on.
 - Write as "we", not "you people". The writer admits to the same mess. Personal and approachable, because we're all human.
 - End by compressing the piece into 3-4 short clauses the reader could repeat at dinner, then hand them over in one line.
+
+## Seriousness, then a laugh
+
+A long article that is serious all the way through gets abandoned around the middle, however good it is. The reader needs to breathe. Put the laughs where the tension peaks: right after a hard truth, or at the turn between two parts.
+- **1-2 GIFs in every long article** (1,500+ words), each placed at a turn, each with a one-line caption that ties it to the point. A GIF that only decorates is cut.
+- Use GIFs you have the right to embed (your own library, or Giphy/Tenor embeds), with alt text that says what happens in them.
+- **Laugh with the reader, never at them.** Joke about the old way, the market, ourselves. Never about a client, a group, or the reader.
+- Playful never means a riddle: the joke lands on the first read.
 
 ## The shape
 
@@ -59,7 +67,7 @@ Four numbered parts with concrete image titles (`## I. The Weak Layer`, not `## 
 2. The move map: the belief to shatter, the top point, the unnamed experience + its new name, the bridge, the strange passage, the flips, the twist map.
 3. The score, move by move, with the line that costs each point.
 4. The rewritten passages, placed in the draft.
-5. `article_shape.py` result.
+5. `article_shape.py` result (it also counts the GIFs).
 
 ## Where it sits
 
